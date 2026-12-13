@@ -7,6 +7,13 @@ app = FastAPI(
     version="1.0.0",
 )
 
+@app.get("/")
+def root():
+    return {
+        "message": "Portfolio Optimization API",
+        "docs": "/docs",
+        "endpoint": "POST /optimize-portfolio",
+    }
 
 @app.get("/health")
 def health_check():
